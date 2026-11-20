@@ -3,12 +3,18 @@
 import { cookies } from "next/headers"
 import CreateUser from "./create_user_launch"
 
-export async function CreateCookie(){
+const COOKIE_MAX_AGE = 60 * 60 * 24 * 30
 
+export async function CreateCookie() {
     const cookieStore = await cookies()
-    if(!cookieStore.has("id")){
+    const id = cookieStore.get("id")?.value
+
+    if (!id) {
         const user = await CreateUser()
-        cookieStore.set("id" , user.idUser , {maxAge: 60*60*24*30})
+        cookieStore.set("id", user.idUser, { maxAge: COOKIE_MAX_AGE })
+        return { created: true }
     }
-    // console.log(cookieStore.get("id")?.value)
+
+    cookieStore.set("id", id, { maxAge: COOKIE_MAX_AGE })
+    return { created: false }
 }
