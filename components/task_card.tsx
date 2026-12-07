@@ -5,7 +5,7 @@ import EditTaskForm from "./edit_form";
 import { Task } from "@/src/generated/client";
 import { Status } from "@/src/generated/client";
 
-export default function EventButton(task: { task: Task }) {
+export default function TaskCard(task: { task: Task }) {
 
     const [isOpen, setIsOpen] = useState(false)
 

@@ -2,14 +2,13 @@
 
 import { useEffect } from "react"
 import { useRouter } from "next/navigation"
-import { CreateCookie } from "@/actions/cookies"
+import { ensureSession } from "@/actions/ensure_session"
 
 export default function InitCookie() {
     const router = useRouter()
 
     useEffect(() => {
-        CreateCookie().then((res) => {
-            if (res.created) router.refresh()
+        ensureSession().then((res) => {
         })
     }, [router])
 

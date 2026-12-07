@@ -1,6 +1,6 @@
 generator client {
   provider = "prisma-client"
-  output   = "../src/generated/prisma"
+  output   = "../src/generated"
 }
 
 datasource db {
@@ -18,7 +18,7 @@ model Task {
 }
 
 model User {
-  idUser String @id
+  idUser String @id @default(uuid())
   Task   Task[]
 }
 

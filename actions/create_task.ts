@@ -1,29 +1,19 @@
 "use server";
 
-import { Status } from "@/src/generated/enums";
 import prisma from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
-import { cookies } from "next/headers";
+import { getSessionUserId } from "@/lib/session";
+import { taskSchema, toFieldErrors, type ActionState } from "@/lib/validation";
 
-export async function createTask(formData: FormData) {
+export async function createTask(_prev: ActionState, formData: FormData): Promise<ActionState> {
+    const userId = await getSessionUserId()
+    if (!userId) return { error: "No session" }
 
-    const cookieStore = await cookies()
+    const parsed = taskSchema.safeParse(Object.fromEntries(formData))
+    if (!parsed.success) return { fieldErrors: toFieldErrors(parsed.error) }
 
-    const title = formData.get("title") as string;
-    const description = formData.get("description") as string;
-    const icon = formData.get("icon") as string;
-    const status = formData.get("status") as Status;
-    const userId = cookieStore.get("id")?.value as string;
-
-    await prisma.task.create({
-        data: {
-            title: title,
-            description: description,
-            ...(icon ? { icon } : {}),
-            ...(status ? { status } : {}),
-            User: { connect: { idUser: userId } },
-        },
-
-    });
+    await prisma.task.create({ data: { ...parsed.data, authorId: userId } })
     revalidatePath('/')
+
+    return { success: true }
 }

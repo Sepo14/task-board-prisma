@@ -1,19 +1,18 @@
 
 import Image from "next/image";
 import SlidingForm from "@/components/sliding_form";
-import EventButton from "@/components/event_button";
+import TaskCard from "@/components/task_card";
 import InitCookie from "@/components/cookies_init";
-import { GetTasks } from "@/actions/get_tasks";
-import { cookies } from "next/headers";
+import { getTasks } from "@/actions/get_tasks";
+import { getSessionUserId } from "@/lib/session";
 
 
 
 
 export default async function Home() {
 
-  const cookieStore = await cookies()
-  const idUser = cookieStore.get("id")?.value
-  const tasks = await GetTasks(idUser)
+  const userId = await getSessionUserId()
+  const tasks = await getTasks(userId ?? undefined)
 
 
   return (
@@ -26,7 +25,7 @@ export default async function Home() {
           <Image src={'/Edit_duotone.svg'} alt='edit' width={30} height={30} />
         </div>
         {tasks.map((task) => (
-          <EventButton task={task} key={task.idTask} />
+          <TaskCard task={task} key={task.idTask} />
         ))}
         
         <SlidingForm />

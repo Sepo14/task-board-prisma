@@ -1,6 +1,6 @@
 "use client"
 import Image from "next/image";
-import CreateUserForm from "./create_form";
+import CreateTaskForm from "./create_form";
 import { useState } from "react";
 
 export default function SlidingForm() {
@@ -29,7 +29,7 @@ export default function SlidingForm() {
                     <Image src={'/close_ring_duotone-1.svg'} alt='close window' width={20} height={20} />
                 </div>
             </div>
-            <CreateUserForm closeForm={() => setIsOpen(false)}></CreateUserForm>
+            <CreateTaskForm closeForm={() => setIsOpen(false)}></CreateTaskForm>
         </div>
         </>
     )
